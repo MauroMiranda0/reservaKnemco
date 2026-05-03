@@ -31,7 +31,12 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Stack and architecture alignment (React 18+, Vite, Node.js LTS, JS/JSX only, SQLite + better-sqlite3, Clean Architecture)
+- Security controls defined (JWT in HTTP-only cookies, RBAC roles, input sanitization, encryption at rest, safe error messaging)
+- Performance and reliability targets captured (<200ms reads, <500ms writes, 50 concurrent users, 99.5% uptime)
+- Brand and integration constraints captured (Tailwind tokens, visual consistency, integration path `/reservar`)
+- Testing and compliance plan captured (>=70% coverage, unit + integration + E2E, CI with lints/tests, audit logging)
+- Non-goals respected (no NoSQL/cloud persistence, no payments in this phase, no TypeScript)
 
 ## Project Structure
 
