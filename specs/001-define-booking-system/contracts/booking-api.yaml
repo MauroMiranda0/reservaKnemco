@@ -1,0 +1,163 @@
+openapi: 3.0.3
+info:
+  title: Knemco Booking API
+  version: 1.0.0
+  description: Contract for booking, schedule, and audit workflows.
+servers:
+  - url: /api
+security:
+  - cookieAuth: []
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: knemco_session
+  schemas:
+    Booking:
+      type: object
+      required: [id, customerId, instructorId, agendaBlockId, status, createdAt]
+      properties:
+        id: { type: string }
+        customerId: { type: string }
+        instructorId: { type: string }
+        agendaBlockId: { type: string }
+        status:
+          type: string
+          enum: [pending, confirmed, cancelled]
+        createdAt: { type: string, format: date-time }
+    AgendaBlock:
+      type: object
+      required: [id, instructorId, startAt, endAt, capacity, status]
+      properties:
+        id: { type: string }
+        instructorId: { type: string }
+        startAt: { type: string, format: date-time }
+        endAt: { type: string, format: date-time }
+        capacity: { type: integer, minimum: 1 }
+        status:
+          type: string
+          enum: [active, disabled]
+    AuditEvent:
+      type: object
+      required: [id, action, targetType, result, createdAt]
+      properties:
+        id: { type: string }
+        actorUserId: { type: string, nullable: true }
+        action: { type: string }
+        targetType:
+          type: string
+          enum: [reserva, agenda, auth, admin]
+        result:
+          type: string
+          enum: [success, failure]
+        createdAt: { type: string, format: date-time }
+
+paths:
+  /bookings:
+    get:
+      summary: List bookings for current actor scope
+      responses:
+        '200':
+          description: Booking list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Booking'
+    post:
+      summary: Create booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [agendaBlockId]
+              properties:
+                agendaBlockId: { type: string }
+      responses:
+        '201':
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Booking'
+        '409':
+          description: No availability / concurrency conflict
+
+  /bookings/{id}/cancel:
+    post:
+      summary: Cancel booking (<=24h policy applies)
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Booking cancelled
+        '422':
+          description: Cancellation policy violation
+
+  /instructors/{id}/agenda:
+    get:
+      summary: List instructor agenda blocks
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Agenda list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AgendaBlock'
+    post:
+      summary: Create or update agenda block
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AgendaBlock'
+      responses:
+        '200':
+          description: Agenda block persisted
+        '409':
+          description: Block conflicts with existing reservations
+
+  /admin/audit-events:
+    get:
+      summary: Query audit events by actor/date range
+      parameters:
+        - in: query
+          name: actorUserId
+          schema: { type: string }
+        - in: query
+          name: startAt
+          schema: { type: string, format: date-time }
+        - in: query
+          name: endAt
+          schema: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Audit event list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AuditEvent'
+        '403':
+          description: Forbidden for non-admin roles

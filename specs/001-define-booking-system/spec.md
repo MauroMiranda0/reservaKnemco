@@ -1,6 +1,6 @@
 # Feature Specification: Sistema de Reservaciones Knemco
 
-**Feature Branch**: `from-before_specify-hook`  
+**Feature Branch**: `002-define-booking-system`  
 **Created**: 2026-05-03  
 **Status**: Draft  
 **Input**: User description: "Especificación Técnica: Sistema de Reservaciones Knemco"
@@ -74,7 +74,6 @@ filtra por periodo y actor, y obtiene evidencia trazable de acciones criticas.
 
 - Intento de doble reservacion sobre el mismo cupo en alta concurrencia.
 - Sesion expirada durante la confirmacion de reserva.
-- Cambio de agenda que impacta reservas futuras ya creadas.
 - Intento de cambio de agenda sobre franjas con reservas existentes debe rechazarse.
 - Entradas maliciosas o con formato invalido en formularios.
 - Interrupcion temporal del sistema durante registro de una transaccion.
@@ -162,5 +161,5 @@ filtra por periodo y actor, y obtiene evidencia trazable de acciones criticas.
 - Los usuarios finales acceden mediante navegador moderno con conectividad estable.
 - La fase actual cubre web de reservaciones y agenda; pagos y facturacion quedan fuera.
 - El catalogo de clases/servicios de Knemco ya existe o sera gestionado por proceso separado.
-- Las politicas exactas de retencion de logs y datos personales se definiran con legal/compliance
+- Se asume aprobacion legal/compliance sobre el esquema de datos personales definido en esta fase
   antes de salida a produccion.
