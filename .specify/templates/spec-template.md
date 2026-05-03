@@ -90,6 +90,23 @@
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
 
+### Security & Compliance Requirements *(mandatory)*
+
+- Define authentication, authorization, input sanitization, encryption-at-rest, and error exposure rules.
+- Map each relevant requirement to Canadian personal data protection obligations.
+- Identify required audit events for traceability of business-critical actions.
+
+### Performance & Reliability Requirements *(mandatory)*
+
+- Define measurable read/write latency targets for the feature.
+- Define concurrency expectations and expected operational uptime impact.
+- Include at least one validation approach (benchmark, load test, or production-like simulation).
+
+### Non-Goals *(mandatory)*
+
+- Explicitly list out-of-scope functionality to prevent scope creep.
+- Reconfirm any organizational constraints (e.g., persistence model, language constraints, payment exclusions).
+
 *Example of marking unclear requirements:*
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
